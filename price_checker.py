@@ -11,6 +11,8 @@ if choice == "1":
 elif choice == "2":
     games = watchlist_tools.load_watchlist()
     for game in games:
-        print(game["title"])
+        us = eshop.get_price(game["us_nsuid"], "US")
+        uk = eshop.get_price(game["uk_nsuid"], "GB")
+        print(game["title"], us, uk)
 else:
     print("That's not an option.")
