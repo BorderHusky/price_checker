@@ -15,13 +15,15 @@ def save_watchlist(watchlist):
     with open("watchlist.json", "w") as f:
         json.dump(watchlist, f)
 
+new_title = input("Game title to add: ")
+
 already_there = False
 
 for game in games:
-    if game["title"] == "Hollow Knight":
+    if game["title"] == new_title:
         already_there = True
 if already_there == False:
-    games.append({"title": "Hollow Knight", "us_nsuid": "55", "uk_nsuid": "66"})
+    games.append({"title": new_title, "us_nsuid": "55", "uk_nsuid": "66"})
     
 save_watchlist(games)
 
