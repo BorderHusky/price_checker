@@ -12,6 +12,7 @@ def load_watchlist():
 games = load_watchlist()
 
 def save_watchlist(watchlist):
+"""Write the list of game dictionaries to watchlist.json, replacing whatever was saved before."""
     with open("watchlist.json", "w") as f:
         json.dump(watchlist, f)
 
