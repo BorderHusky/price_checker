@@ -229,7 +229,7 @@ def run(query):
     else:
         print("(UK price includes VAT. US price is before sales tax.)")
     print("=" * 36)
-
+    return us_pick, uk_pick
 
 def main():
     if len(sys.argv) > 1:
