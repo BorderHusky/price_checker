@@ -42,7 +42,14 @@ while True:
                     cheaper = "US"
                 else:
                     cheaper = "UK"
-                print(f'{game["title"]}: US £{us_gbp:.2f}, UK £{uk_gbp:.2f} -> {cheaper} is cheaper')
+                line = f'{game["title"]}: US £{us_gbp:.2f}, UK £{uk_gbp:.2f} -> {cheaper} is cheaper'
+                if us["on_sale"]:
+                    us_was = us["regular"] * rate * (1 + eshop.US_SALES_TAX)
+                    line += f' | US SALE, was £{us_was:.2f}'
+                if uk["on_sale"]:
+                    line += f' | UK SALE, was £{uk["regular"]:.2f}'
+                print(line)
+
     elif choice == "3":
         games = watchlist_tools.load_watchlist()
         for number, game in enumerate(games, 1):
