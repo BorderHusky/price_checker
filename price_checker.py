@@ -4,7 +4,8 @@ import watchlist_tools
 while True:
     print("\n1. Check one game")
     print("2. Check my watchlist")
-    choice = input("Pick 1 or 2 (Enter to quit): ").strip()
+    print("3. Remove a game from my watchlist")
+    choice = input("Pick 1, 2, or 3 (Enter to quit): ").strip()
 
     if choice == "":
         break
@@ -42,5 +43,16 @@ while True:
                 else:
                     cheaper = "UK"
                 print(f'{game["title"]}: US £{us_gbp:.2f}, UK £{uk_gbp:.2f} -> {cheaper} is cheaper')
+    elif choice == "3":
+        games = watchlist_tools.load_watchlist()
+        for number, game in enumerate(games, 1):
+            print(f'{number}. {game["title"]}')
+        pick = input("Number to remove (Enter to cancel): ").strip()
+        if pick.isdigit() and 1 <= int(pick) <= len(games):
+            removed = games.pop(int(pick) - 1)
+            watchlist_tools.save_watchlist(games)
+            print(f'Removed {removed["title"]}.')
+        elif pick != "":
+            print("That's not a number on the list.")
     else:
         print("That's not an option.")
